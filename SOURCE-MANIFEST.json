@@ -1,6 +1,6 @@
 {
-  "snapshot": "2026-10-18",
-  "update": "owned-scene-history; source/components only; live pacing not qualified",
+  "snapshot": "2026-12-16",
+  "update": "Selected PC renderer and road shader sources. Current test notes in docs/CURRENT-STATUS.md. Historical log and preview binaries unchanged. Isolated integration audit pending.",
   "files": [
     {
       "path": ".gitignore",
@@ -10,11 +10,18 @@
       "published_sha256": "77cb78e73aa5e3538fe927c25aafdb7877eca2d02e8771a52e1bc62d322c20c5"
     },
     {
+      "path": "PROJECT-GOAL.txt",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "79c75535192d51ddeba5bb4854d61bfa01cbde90aa88dcd2ebb0c47e7539bd80",
+      "published_sha256": "69635613347c7af507f176a782948d3e2e4ff2c531e6ff29478d64c87973c6fa"
+    },
+    {
       "path": "PROJECT-PLAN.md",
       "mode": "100644",
       "type": "blob",
-      "original_sha256": "ec7fc3ab095e7c034a6c04e6cb3641a99b3f1aa4b4bbca3799c0a48e5ff02a94",
-      "published_sha256": "ec7fc3ab095e7c034a6c04e6cb3641a99b3f1aa4b4bbca3799c0a48e5ff02a94"
+      "original_sha256": "b5af1056fb644c1033b44644203242028cdb2434252712f4420e0c5535bcde54",
+      "published_sha256": "f2e058ad6f0dbd8881c8bbce406fc77369fef0121bb35d3e1366560bf2bddc93"
     },
     {
       "path": "PUBLICATION.md",
@@ -1639,6 +1646,13 @@
       "type": "blob",
       "original_sha256": "05a00d524a2a4d1624c59350324316ae31125650ae7a4f7ce599412a297210af",
       "published_sha256": "05a00d524a2a4d1624c59350324316ae31125650ae7a4f7ce599412a297210af"
+    },
+    {
+      "path": "docs/CURRENT-STATUS.md",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "2df7a8edb6437ffd5428847781b5dea62ea759dfdae319b63b97b277f770f88f",
+      "published_sha256": "2df7a8edb6437ffd5428847781b5dea62ea759dfdae319b63b97b277f770f88f"
     },
     {
       "path": "docs/STATUS.md",
@@ -30488,6 +30502,13 @@
       "published_sha256": "ca4a79da5500ee781fe9c6c6c935271f1e9fc6b43f19ddbcd76ca8d20af4e3c0"
     },
     {
+      "path": "work/camera/road_lattice_color.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "bd1efd068f22a06e93bac3d06d677842dd2c6baf85c67dbd38f37f057457a103",
+      "published_sha256": "bd1efd068f22a06e93bac3d06d677842dd2c6baf85c67dbd38f37f057457a103"
+    },
+    {
       "path": "work/camera/road_lattice_color_probe.c",
       "mode": "100644",
       "type": "blob",
@@ -30593,6 +30614,13 @@
       "published_sha256": "5a99446fd92ee4c9486b596bd45ba7bdf0ac1208e5b9b3a7118a4fb334ca810f"
     },
     {
+      "path": "work/camera/road_pair_query_execute.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "fae23010f44668eb5e70e75c35c8b282238806584e08a35c57c445a59de79d6e",
+      "published_sha256": "fae23010f44668eb5e70e75c35c8b282238806584e08a35c57c445a59de79d6e"
+    },
+    {
       "path": "work/camera/road_pair_samples.c",
       "mode": "100644",
       "type": "blob",
@@ -30607,6 +30635,13 @@
       "published_sha256": "dc9dcdebe3f36fff912d8c537c1b8f560667ec35ca428053a1621ac781aee9ce"
     },
     {
+      "path": "work/camera/road_pair_uv.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "ac935a5b4acadc09b82421a4ebd631a7a4ae20962217b979be426fb02fa4522b",
+      "published_sha256": "ac935a5b4acadc09b82421a4ebd631a7a4ae20962217b979be426fb02fa4522b"
+    },
+    {
       "path": "work/camera/road_pair_uv_continuous.c",
       "mode": "100644",
       "type": "blob",
@@ -30619,6 +30654,41 @@
       "type": "blob",
       "original_sha256": "edcc2b498f583345bbc1732ff501aa0aa4e8259c2cc30dc828e3284c54c727a8",
       "published_sha256": "edcc2b498f583345bbc1732ff501aa0aa4e8259c2cc30dc828e3284c54c727a8"
+    },
+    {
+      "path": "work/camera/road_pair_uv_execute.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "a86da7d4261f6e41289c9ee84d284290d0db42f55954af8b9260490e05663561",
+      "published_sha256": "a86da7d4261f6e41289c9ee84d284290d0db42f55954af8b9260490e05663561"
+    },
+    {
+      "path": "work/camera/road_pair_uv_fractional_execute.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "4c418f112b59f9dc887d6bbde1c42b5ea99d3dff9a248b3918a98d8641cec54a",
+      "published_sha256": "4c418f112b59f9dc887d6bbde1c42b5ea99d3dff9a248b3918a98d8641cec54a"
+    },
+    {
+      "path": "work/camera/road_pair_uv_texel_execute.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "e8c3118091e8fa03b7a354661e4b5e36257e32ba4451795712f3d7cb095426b2",
+      "published_sha256": "e8c3118091e8fa03b7a354661e4b5e36257e32ba4451795712f3d7cb095426b2"
+    },
+    {
+      "path": "work/camera/road_pair_uv_varying_execute.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "6da5278de12df30037ce45e423dfc85f0a92a3f98ea7a61c86f3fb256fa60828",
+      "published_sha256": "6da5278de12df30037ce45e423dfc85f0a92a3f98ea7a61c86f3fb256fa60828"
+    },
+    {
+      "path": "work/camera/road_palette_composition.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "6215e0c37fbc52dc2a3e9bf1231940f4ec927265f9c10329e395954444cf38c7",
+      "published_sha256": "6215e0c37fbc52dc2a3e9bf1231940f4ec927265f9c10329e395954444cf38c7"
     },
     {
       "path": "work/camera/road_palette_composition_probe.c",
@@ -30768,6 +30838,27 @@
       "published_sha256": "deb0dd2f3a571f7bf8bdb7fd438ac7781860d0a529a105d669423e36b408040c"
     },
     {
+      "path": "work/camera/road_source_coverage_execute.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "49a929158abb37f157f98a757ea6cadf2633fadacc9dcace60e0ba2024c62627",
+      "published_sha256": "49a929158abb37f157f98a757ea6cadf2633fadacc9dcace60e0ba2024c62627"
+    },
+    {
+      "path": "work/camera/road_source_coverage_uv_execute.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "47c829ceadb58b65bef003e68f0e19a16dba2bc4f6993142534f70e5770450cd",
+      "published_sha256": "47c829ceadb58b65bef003e68f0e19a16dba2bc4f6993142534f70e5770450cd"
+    },
+    {
+      "path": "work/camera/road_source_dynamic_pair_execute.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "cb7a79f4cc17e555e5168aab11288cc419f3511f4a2286f036117ddd08ec1639",
+      "published_sha256": "cb7a79f4cc17e555e5168aab11288cc419f3511f4a2286f036117ddd08ec1639"
+    },
+    {
       "path": "work/camera/road_source_fractional_pipeline_probe.c",
       "mode": "100644",
       "type": "blob",
@@ -30796,6 +30887,13 @@
       "published_sha256": "2d6b5d8094816ffd0cf000df33e16c63a8d62429dbcf00c8eb51e44352e82faa"
     },
     {
+      "path": "work/camera/road_source_native_sampler_cache.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "b645bf0d1e6b1cd54ddf89123895f27ea16c6d7dd4cb1311c91fadf2a19fea9b",
+      "published_sha256": "b645bf0d1e6b1cd54ddf89123895f27ea16c6d7dd4cb1311c91fadf2a19fea9b"
+    },
+    {
       "path": "work/camera/road_source_native_sampler_cache_probe.c",
       "mode": "100644",
       "type": "blob",
@@ -30817,11 +30915,25 @@
       "published_sha256": "b2b27c71a86be9795056ceec40a3117049118dab527815dc57f1a27ef98f3cb8"
     },
     {
+      "path": "work/camera/road_source_query_coverage_gpu.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "a70ecc85936476fec3745a09ad84090efd5b96a8908ddea87e78f83ea0ff2a94",
+      "published_sha256": "a70ecc85936476fec3745a09ad84090efd5b96a8908ddea87e78f83ea0ff2a94"
+    },
+    {
       "path": "work/camera/road_source_query_coverage_gpu_probe.c",
       "mode": "100644",
       "type": "blob",
       "original_sha256": "c3abd45ba2eab62f5847b19c5bf05b62d61e9b2e85c89e8b5322070a38f9737a",
       "published_sha256": "c3abd45ba2eab62f5847b19c5bf05b62d61e9b2e85c89e8b5322070a38f9737a"
+    },
+    {
+      "path": "work/camera/road_source_query_gpu.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "f16b964f334c2c2e6b85fa4d4db142ec7b81fd2a845039bc7ae1ce01826b79c8",
+      "published_sha256": "f16b964f334c2c2e6b85fa4d4db142ec7b81fd2a845039bc7ae1ce01826b79c8"
     },
     {
       "path": "work/camera/road_source_query_gpu_probe.c",
@@ -30845,11 +30957,60 @@
       "published_sha256": "7ce16d27581cb69be814600743094e96e74e09b1aa03e1a571c72187f579fda9"
     },
     {
+      "path": "work/camera/road_source_span.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "587f2ae7ebc92201f5a78c58ebfb0feaf7ebf0062000b1d9ca361b190251670e",
+      "published_sha256": "587f2ae7ebc92201f5a78c58ebfb0feaf7ebf0062000b1d9ca361b190251670e"
+    },
+    {
+      "path": "work/camera/road_source_span_Q_execute.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "3f3574b0b8cfb4863092d2b8cb88f280659b430590190aee24e4ac3c89c9bf04",
+      "published_sha256": "3f3574b0b8cfb4863092d2b8cb88f280659b430590190aee24e4ac3c89c9bf04"
+    },
+    {
+      "path": "work/camera/road_source_span_U_execute.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "6c611527cce0edc41e006b911c07709c163f59c6c2ebfa75141d2b225e64cdc0",
+      "published_sha256": "6c611527cce0edc41e006b911c07709c163f59c6c2ebfa75141d2b225e64cdc0"
+    },
+    {
+      "path": "work/camera/road_source_span_V_execute.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "8299163885c4381558a8a9139254ad16baa90403ee5ba3db7abbbe080b64c3bd",
+      "published_sha256": "8299163885c4381558a8a9139254ad16baa90403ee5ba3db7abbbe080b64c3bd"
+    },
+    {
+      "path": "work/camera/road_source_span_cache.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "e926e35c8188081f5e72a6a057ebd3fd9470f015d2cdfc7fc78949aa6c8c608b",
+      "published_sha256": "e926e35c8188081f5e72a6a057ebd3fd9470f015d2cdfc7fc78949aa6c8c608b"
+    },
+    {
+      "path": "work/camera/road_source_span_cache_double.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "398476874e1608c78a035d382b30df267944811f4ead8058211f14fa095d3064",
+      "published_sha256": "398476874e1608c78a035d382b30df267944811f4ead8058211f14fa095d3064"
+    },
+    {
       "path": "work/camera/road_source_span_cache_double_probe.c",
       "mode": "100644",
       "type": "blob",
       "original_sha256": "4721e9577777764cf396ab87ca28d252fbaf685ada1be370f0596d06b5fdaadd",
       "published_sha256": "4721e9577777764cf396ab87ca28d252fbaf685ada1be370f0596d06b5fdaadd"
+    },
+    {
+      "path": "work/camera/road_source_span_cache_native_rows.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "74e33a9003bab8270747cd600b1f09c265895713ab14f0dc51ff47ed8c2342fb",
+      "published_sha256": "74e33a9003bab8270747cd600b1f09c265895713ab14f0dc51ff47ed8c2342fb"
     },
     {
       "path": "work/camera/road_source_span_cache_native_rows_probe.c",
@@ -30866,11 +31027,32 @@
       "published_sha256": "50613c57d18437e95792a8c8c56848e33722203f9c9d8b0686acb769c0fed7e2"
     },
     {
+      "path": "work/camera/road_source_span_cache_quarter.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "00ee78e90324677601b5f1f70aea6c35b5e5b25e63eaef344c24b0d4408b6a65",
+      "published_sha256": "00ee78e90324677601b5f1f70aea6c35b5e5b25e63eaef344c24b0d4408b6a65"
+    },
+    {
       "path": "work/camera/road_source_span_cache_quarter_probe.c",
       "mode": "100644",
       "type": "blob",
       "original_sha256": "e2548ce6a6896c6886a2f28481df205d7dda241f762fdb81236f3fa01929e6b5",
       "published_sha256": "e2548ce6a6896c6886a2f28481df205d7dda241f762fdb81236f3fa01929e6b5"
+    },
+    {
+      "path": "work/camera/road_source_span_execute.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "fc9b34a3751d33ca87466ab7c98778f3970ce83fe68c779b95fe9195da0bacb0",
+      "published_sha256": "fc9b34a3751d33ca87466ab7c98778f3970ce83fe68c779b95fe9195da0bacb0"
+    },
+    {
+      "path": "work/camera/road_source_span_padding_cache.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "ec596d490f21c912f7a9529d97e9b2b7d6151fd50846bf4e9fd422b6c1ba2f2a",
+      "published_sha256": "ec596d490f21c912f7a9529d97e9b2b7d6151fd50846bf4e9fd422b6c1ba2f2a"
     },
     {
       "path": "work/camera/road_source_span_padding_cache_probe.c",
@@ -30885,6 +31067,13 @@
       "type": "blob",
       "original_sha256": "5b4e280184deb6d3951c7e7371cdff28056b330997aef23ce5c69d0541308752",
       "published_sha256": "5b4e280184deb6d3951c7e7371cdff28056b330997aef23ce5c69d0541308752"
+    },
+    {
+      "path": "work/camera/road_source_span_uv_execute.frag",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "670a3f1cb0fed063efb8c4376d8e5c0e2f62b5590c1c4f6dc67ec14d9ad2653b",
+      "published_sha256": "670a3f1cb0fed063efb8c4376d8e5c0e2f62b5590c1c4f6dc67ec14d9ad2653b"
     },
     {
       "path": "work/camera/road_source_three_pass_cpu_timing_probe.c",
@@ -50690,6 +50879,13 @@
       "published_sha256": "d1468cb3d7439a1ad9a652a2436422ebef72aa397d177ed29a7fb9f3b204b394"
     },
     {
+      "path": "work/pc/async_release.h",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "b631f4136da8ec5c5bff9dabdbf1457fd071af4f16b3fd7083bb8406d3623c0e",
+      "published_sha256": "b631f4136da8ec5c5bff9dabdbf1457fd071af4f16b3fd7083bb8406d3623c0e"
+    },
+    {
       "path": "work/pc/audio_position_probe.h",
       "mode": "100644",
       "type": "blob",
@@ -50767,6 +50963,13 @@
       "published_sha256": "9c715213b88f3f68a625fe58758b0cce447d50aab2bf9788a63a4ffe63af8622"
     },
     {
+      "path": "work/pc/bounded_endpoint_reference.h",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "fec3f8911dc84a634a705fa6d281e216d9a54139cd7fb0ca56ff361377443fd3",
+      "published_sha256": "fec3f8911dc84a634a705fa6d281e216d9a54139cd7fb0ca56ff361377443fd3"
+    },
+    {
       "path": "work/pc/build_audio_position_probe.py",
       "mode": "100644",
       "type": "blob",
@@ -50821,6 +51024,13 @@
       "type": "blob",
       "original_sha256": "751335e0524fd8fc03e2c92d1f828ce263c2f3bf66e117390be59334e6424871",
       "published_sha256": "919537dc7dea4dfaa8df382b4551e7a2e4177623685e75fed533c5914acffc0d"
+    },
+    {
+      "path": "work/pc/build_geometry_buffer_preview.py",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "f43c2c210fdcd7ad6812d71e959aee253b3f8431b107029c2d3fd071217e0de6",
+      "published_sha256": "f43c2c210fdcd7ad6812d71e959aee253b3f8431b107029c2d3fd071217e0de6"
     },
     {
       "path": "work/pc/build_geometry_cache_core.py",
@@ -50914,6 +51124,13 @@
       "published_sha256": "bafbe354c1a8ac24303d29ced6c43b66c52fccbad5eafa561687019b8a5d646e"
     },
     {
+      "path": "work/pc/build_pinned_timing_candidate.py",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "bab8b47070eeef143fc23763ef30f0e1d109103432fe7d6f91a5b65b6fe07676",
+      "published_sha256": "890e3188e632f43a063735ae925ccf68e2fcf0375ee5cb155a90c0d70a5ee704"
+    },
+    {
       "path": "work/pc/build_pose_capture_timing.py",
       "mode": "100644",
       "type": "blob",
@@ -50926,6 +51143,13 @@
       "type": "blob",
       "original_sha256": "eb4de534b457f7c2f1ecffa1d2233ed5628cf8d26f74e6fe31ae5530e942fb28",
       "published_sha256": "2b9c28df537a0ab448fe96257699df33facaa8ff8c27d5d6e14e4243bfcb8c7f"
+    },
+    {
+      "path": "work/pc/build_queue_timing_candidate.py",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "761482e8b008e64de645a090471e56cfed31cb1cb1ddbd8b2a95a0a38c31b745",
+      "published_sha256": "761482e8b008e64de645a090471e56cfed31cb1cb1ddbd8b2a95a0a38c31b745"
     },
     {
       "path": "work/pc/build_recipe_alias_core.py",
@@ -51320,6 +51544,20 @@
       "published_sha256": "fac4c2744bb355fdc3b0ac17eb376e5a48ef855949bf43d1656d7c9d51fd76cd"
     },
     {
+      "path": "work/pc/camera/native_geometry_sources.c",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "05603a4cea8c52453104d07f62e397d998819aa7aeeaecaca2a07de6c53fb5e6",
+      "published_sha256": "05603a4cea8c52453104d07f62e397d998819aa7aeeaecaca2a07de6c53fb5e6"
+    },
+    {
+      "path": "work/pc/camera/owned_rom_copy.inc",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "d277d9d82f7c8f2b149302d019224bee63027bfb9a58d843c06090606228356c",
+      "published_sha256": "d277d9d82f7c8f2b149302d019224bee63027bfb9a58d843c06090606228356c"
+    },
+    {
       "path": "work/pc/capture_motion_provenance.py",
       "mode": "100644",
       "type": "blob",
@@ -51477,8 +51715,8 @@
       "path": "work/pc/live_host.c",
       "mode": "100644",
       "type": "blob",
-      "original_sha256": "6e13042003f9a3a065d2ff830f8044bdb93c5f81ec94bc063e3282cdc0b32eb7",
-      "published_sha256": "6e13042003f9a3a065d2ff830f8044bdb93c5f81ec94bc063e3282cdc0b32eb7"
+      "original_sha256": "3a913cece61fc3898a10fa05bf99579d02d7e5cce61df809eec94805f635d399",
+      "published_sha256": "3a913cece61fc3898a10fa05bf99579d02d7e5cce61df809eec94805f635d399"
     },
     {
       "path": "work/pc/live_recipe_api.h",
@@ -51633,6 +51871,13 @@
       "type": "blob",
       "original_sha256": "e64f618492d10cd31771acd418c22f821036c4dce6603bc73bc5623ac7a55219",
       "published_sha256": "3d7de939cbd31bbce1481001547c0df2446c8bc4a93c2b5a5add7f5a76b0dabc"
+    },
+    {
+      "path": "work/pc/pin_scene_gpu_include.py",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "358e6a63a730c736bd456833e660318ddbcaa9be2ada2a021286fc146c8dde3d",
+      "published_sha256": "358e6a63a730c736bd456833e660318ddbcaa9be2ada2a021286fc146c8dde3d"
     },
     {
       "path": "work/pc/pose_capture_timing_api.inc",
@@ -52074,6 +52319,13 @@
       "type": "blob",
       "original_sha256": "bf700fdb54c98ec45a6d864ae639b743a014403064a4eab7f4bd7d9d06989818",
       "published_sha256": "6797e7d4fb20fefd21f29f8b941d086ef8237818d4d07f0c2d3890e934b92d4f"
+    },
+    {
+      "path": "work/pc/run_muted_game_test.py",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "1fbf53ddc04d2cc64fe0f18627d30a2c874c32e5d1447095a55dbdee8d2fded6",
+      "published_sha256": "1fbf53ddc04d2cc64fe0f18627d30a2c874c32e5d1447095a55dbdee8d2fded6"
     },
     {
       "path": "work/pc/run_present_lock_route.py",
@@ -53691,6 +53943,13 @@
       "type": "blob",
       "original_sha256": "2e00bb49322e3d9d58c9dcaf2c0ff54a2bbe5a055b9ece9557530b87404cd910",
       "published_sha256": "2e00bb49322e3d9d58c9dcaf2c0ff54a2bbe5a055b9ece9557530b87404cd910"
+    },
+    {
+      "path": "work/pc/window_fit.h",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "14ab45b4176c88b060ac3f6f2cfe1b1ec1e7686ca8a17b7637e3276eeb1dd2a7",
+      "published_sha256": "14ab45b4176c88b060ac3f6f2cfe1b1ec1e7686ca8a17b7637e3276eeb1dd2a7"
     },
     {
       "path": "work/pc/world_camera_motion.c",

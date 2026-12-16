@@ -9,6 +9,7 @@
 #include "source_frame.h"
 #include "source_background.h"
 #include "source_reader.h"
+#include "window_fit.h"
 #include "source_scene.h"
 #include "scene_gpu.h"
 #include "present_deadline.h"
@@ -160,6 +161,26 @@ static LRESULT CALLBACK proc(HWND w,UINT msg,WPARAM key,LPARAM data){
  if(msg==WM_KEYDOWN&&!(data&(1L<<30))){if(key==VK_SPACE){paused=!paused;focus_paused=0;audio_reset();}if(key==VK_F3){EnterCriticalSection(&mutex);enabled=!enabled;LeaveCriticalSection(&mutex);invalidate();}if(key==VK_F8)reload_pending=1;if(key==VK_F1){paused=1;MessageBoxA(w,"Xbox: RT/A accelerate; LT/B brake\nLeft stick/D-pad steer\nLB/X=L; RB/Y=R; Menu=Start; View=Select\nKeyboard: arrows, Z=A, X=B, A=L, S=R\nEnter=Start; Backspace=Select\nF3 native/original; Space pause; F8 reload initial checkpoint\n\nOriginal game logic uses mGBA. Native rendering is experimental.\nA brief capture gap holds the last native scene for up to 12 logic steps before fallback.\nNo 60-fps motion interpolation or upscaled texture pack yet.\nThis preview does not write game saves.","NFSUG source renderer preview",MB_OK);}}
  return DefWindowProc(w,msg,key,data);
 }
+static int fit_window_to_work_area(HWND w){
+ RECT client,work,outer;POINT a={0,0},b={0,0};MONITORINFO mi={0};mi.cbSize=sizeof(mi);
+ HMONITOR monitor=MonitorFromWindow(w,MONITOR_DEFAULTTONEAREST);
+ if(!monitor||!GetMonitorInfoA(monitor,&mi)||!GetClientRect(w,&client)||!GetWindowRect(w,&outer))return 0;
+ int cw=client.right-client.left,ch=client.bottom-client.top;work=mi.rcWork;
+ b.x=client.right;b.y=client.bottom;if(!ClientToScreen(w,&a)||!ClientToScreen(w,&b))return 0;
+ if(!(nfs_rect_inside_work(a.x,a.y,b.x,b.y,work.left,work.top,work.right,work.bottom)&&nfs_rect_inside_work(outer.left,outer.top,outer.right,outer.bottom,work.left,work.top,work.right,work.bottom))){
+  RECT adjusted={0,0,cw,ch};DWORD style=(DWORD)GetWindowLongPtrA(w,GWL_STYLE),ex=(DWORD)GetWindowLongPtrA(w,GWL_EXSTYLE);
+  if(cw<1||ch<1||!AdjustWindowRectEx(&adjusted,style,FALSE,ex))return 0;
+  int fw=adjusted.right-adjusted.left-cw,fh=adjusted.bottom-adjusted.top-ch;
+  if(!nfs_fit_client_size(cw,ch,fw,fh,work.right-work.left,work.bottom-work.top,&cw,&ch))return 0;
+  adjusted=(RECT){0,0,cw,ch};if(!AdjustWindowRectEx(&adjusted,style,FALSE,ex))return 0;
+  int ow=adjusted.right-adjusted.left,oh=adjusted.bottom-adjusted.top;
+  if(ow>work.right-work.left||oh>work.bottom-work.top||!SetWindowPos(w,NULL,work.left,work.top,ow,oh,SWP_NOZORDER|SWP_NOACTIVATE|SWP_NOOWNERZORDER))return 0;
+ }
+ if(!GetClientRect(w,&client)||!GetWindowRect(w,&outer))return 0;
+ a.x=0;a.y=0;b.x=client.right;b.y=client.bottom;
+ if(!ClientToScreen(w,&a)||!ClientToScreen(w,&b))return 0;
+ return nfs_rect_inside_work(a.x,a.y,b.x,b.y,work.left,work.top,work.right,work.bottom)&&nfs_rect_inside_work(outer.left,outer.top,outer.right,outer.bottom,work.left,work.top,work.right,work.bottom);
+}
 static void* read_file(const char*path,size_t*n){FILE*f=fopen(path,"rb");if(!f)return NULL;if(fseek(f,0,SEEK_END)||ftell(f)<=0){fclose(f);return NULL;}long length=ftell(f);rewind(f);void*p=malloc((size_t)length);if(!p||fread(p,1,(size_t)length,f)!=(size_t)length){free(p);p=NULL;}fclose(f);if(p)*n=(size_t)length;return p;}
 static int symbol(HMODULE dll,const char*name,void*target,size_t bytes){FARPROC p=GetProcAddress(dll,name);if(!p||bytes!=sizeof(p))return 0;memcpy(target,&p,bytes);return 1;}
 #define CORE(field,name) stage="core ABI: " name;if(!symbol(dll,"nfa_core_" name,&core.field,sizeof(core.field)))goto fail
@@ -180,7 +201,7 @@ int main(int argc,char**argv){
  api.size=sizeof(api);api.core=game;if(!nf_pc_source_api_bind_owner(&api))goto fail;if(!uncached_capture)reader=direct_cached?nf_pc_source_reader_open_direct_sources(&api,64u*1024*1024,background_take,background_release,geometry_take,geometry_release):owned_geometry?nf_pc_source_reader_open_owned_sources(&api,64u*1024*1024,background_take,background_release,geometry_take,geometry_release):owned_background?nf_pc_source_reader_open_owned_background(&api,64u*1024*1024,background_take,background_release):nf_pc_source_reader_open(&api,64u*1024*1024);reader_enabled=reader!=NULL;if(owned_background&&!reader)goto fail;
  if(logic_audit_path){stage="logic audit open";logic_audit=fopen(logic_audit_path,"w");logic_audit_sky=malloc(153600);if(!logic_audit||!logic_audit_sky)goto fail;if(fputs("logic_frame,segment_frame,clock_frame,original_rgba_hash,original_upper64_hash,captured,epoch,source_refresh,kind,split_row,owner_count,serial0,serial1,sky_decoded,source_sky_rgba_hash\n",logic_audit)<0)goto fail;}
  if(oracle_path){oracle=fopen(oracle_path,"rb");if(!oracle)goto fail;}if(audio_path){dump=fopen(audio_path,"wb");if(!dump)goto fail;}
- WNDCLASSA wc={0};wc.lpfnWndProc=proc;wc.hInstance=GetModuleHandle(NULL);wc.lpszClassName="NFSUGSourceNativeHost";wc.hCursor=LoadCursor(NULL,IDC_ARROW);wc.style=CS_OWNDC;if(!RegisterClassA(&wc)&&GetLastError()!=ERROR_CLASS_ALREADY_EXISTS)goto fail;window=CreateWindowA(wc.lpszClassName,"NFSUG source-native preview | original game timing",WS_OVERLAPPEDWINDOW,CW_USEDEFAULT,CW_USEDEFAULT,1216,839,NULL,NULL,wc.hInstance,NULL);if(!window)goto fail;
+ WNDCLASSA wc={0};wc.lpfnWndProc=proc;wc.hInstance=GetModuleHandle(NULL);wc.lpszClassName="NFSUGSourceNativeHost";wc.hCursor=LoadCursor(NULL,IDC_ARROW);wc.style=CS_OWNDC;if(!RegisterClassA(&wc)&&GetLastError()!=ERROR_CLASS_ALREADY_EXISTS)goto fail;window=CreateWindowA(wc.lpszClassName,"NFSUG source-native preview | original game timing",WS_OVERLAPPEDWINDOW,CW_USEDEFAULT,CW_USEDEFAULT,1216,839,NULL,NULL,wc.hInstance,NULL);if(!window)goto fail;if(!fit_window_to_work_area(window)){stage="fit preview within monitor work area";goto fail;}
  stage="render thread startup";publish(NULL,1);thread=CreateThread(NULL,0,render_thread,NULL,0,NULL);if(!thread||WaitForSingleObject(render_ready,15000)!=WAIT_OBJECT_0||worker_error)goto fail;
  xi=LoadLibraryA("xinput1_4.dll");if(!xi)xi=LoadLibraryA("xinput9_1_0.dll");if(xi)symbol(xi,"XInputGetState",&getpad,sizeof(getpad));if(!hidden)ShowWindow(window,SW_SHOW);if(!no_audio)audio_init();timeBeginPeriod(1);if(!core.timing(game,base_timing)||base_timing[0]!=16777216||base_timing[1]!=280896)goto fail;
  stage="running";start=now();double next=start+280896.0/16777216.0,title=start;

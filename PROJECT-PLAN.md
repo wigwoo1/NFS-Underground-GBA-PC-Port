@@ -1,4 +1,42 @@
-> Historical roadmap notes follow. Use docs/STATUS.md for the latest verified checkpoint; older progress estimates and milestone descriptions below are retained as history.
+> See [current renderer test results](docs/CURRENT-STATUS.md). Earlier milestones below are historical.
+
+# NFS Underground: original GBA gameplay and native renderer roadmap
+
+Current direction: retain original GBA gameplay in mGBA as the final architecture. Finish and qualify the replacement renderer, then the requested PC and Android enhancements. Rewriting gameplay code is outside the completion target. PROJECT-GOAL.txt is the copyable goal and is synchronized with the objective used by the existing active goal.
+
+Updated 2026-10-20 by explicit user direction. This section supersedes conflicting objectives, priorities, model recommendations and percentage estimates in the historical plan below. Preserve the historical evidence; do not interpret old native-code-rewrite language as a remaining requirement.
+
+Direction reaffirmed by the user: retaining the original GBA code is the final product architecture, not a temporary compromise.
+
+## Final architecture and current priority
+
+Keep original GBA game logic running in mGBA as the finished architecture. The main engineering objective is completing the replacement renderer and its playable integration. A native rewrite of gameplay logic is out of scope unless separately requested. The latest working build is experimental, with user-reported poor performance and extensive graphical glitches. Resolve those problems before prioritizing more cosmetic features or presenting another build as improved.
+
+Canonical copyable goal: PROJECT-GOAL.txt. Latest technical evidence: outputs/nfsug-native-renderer/camera-research/STATUS.md.
+
+Architecture acceptance: retain mGBA permanently. Native renderer refers to replacement graphics rendering, not a rewrite of gameplay code. Renderer correctness and sustained visible performance are the next release gates.
+
+## Milestones in order
+
+1. Reproduce and inspect visible graphical faults against original-time-matched references. Finish source snapshots, ownership, visibility, clipping, materials/palettes, animated textures, sky, effects and HUD. Use source identity and original timing; do not revive rejected screen-polygon fitting.
+2. Integrate the complete renderer in sustained playable PC gameplay. Remove ordinary gameplay dependence on the original low-resolution fallback. Measure actual full-scene motion, held frames, frame times, audio synchronization and game speed on representative hardware, including the reported Intel PC when available. Keep original logic timing unchanged; 60Hz swaps are not proof of 60 unique motion frames.
+3. Finish 4K output and true widescreen, including expanded scene visibility and suitable HUD/menu layout. Preserve original aspect-correct behavior as an option. Validate keyboard and a physical Xbox controller.
+4. Add complete reviewed Original / Re-imagined / Remastered texture modes with saved settings, correct UI/text/art coverage, bounded loading/memory and safe missing-pack handling. Re-imagined means AI-generated artwork; Remastered means SUPIR-upscaled originals.
+5. Identify the GBA music inventory, implement user-supplied MP3 replacements, Original / Remastered music settings and Sound Test. Preserve original transitions, effects, timing and fallback behavior.
+6. Integrate the shared renderer/features into Android with landscape D-pad/A/B/Start/Select touch controls, simultaneous input, audio/lifecycle/save handling and physical-device validation. Report actual device resolution/performance rather than assuming PC results transfer.
+7. Qualify complete playable releases: multiple tracks/modes, boot/menus, saves, restart, Xbox/touch, audio, extended sessions, dependency packaging and licenses. Keep stable recovery builds and protected user data.
+
+## Evidence and release gate
+
+Passing component tests is necessary but insufficient. Original GBA framebuffer equality validates original-core behavior, not the new renderer's appearance. Before/after native image equality validates unchanged rendering, including any pre-existing glitches. Hidden replays, static screenshots and 60Hz presentation counters do not establish smooth visible 4K60 gameplay. Do not describe diagnostic builds as finished playable ports. Every release claim must identify the visible gameplay/hardware tested and remaining limitations.
+
+Current overall estimate remains about 40%, with broad uncertainty; this is a subjective feature-set planning estimate, not measured code coverage. Keeping the GBA code is accepted final design, not an unfinished native-logic replacement task. The stable synchronized-emulator fallback remains separate from replacement-renderer completion. Older percentages below are historical and superseded.
+
+## Historical plan and evidence
+
+The following original document is retained verbatim for provenance. Current direction above and PROJECT-GOAL.txt take precedence where it conflicts.
+
+---
 
 # NFS Underground native PC port: remaining plan
 

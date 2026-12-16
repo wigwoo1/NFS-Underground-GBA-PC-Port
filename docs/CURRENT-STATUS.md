@@ -1,3 +1,25 @@
+# Renderer development update · 2026-12-16
+
+The Windows preview keeps original GBA gameplay in mGBA. The development renderer still targets 3840 × 2160. The [public downloads](../builds/) are unchanged. These measurements cover a separate development build running from a saved race.
+
+## What changed
+
+The host fits its startup window to the desktop work area. The capture path now copies large, contiguous reads directly from ordinary cartridge ROM after range checks. A camera-switch audit compared 226,921,472 bytes against the original reads and found no differences. The preparation queue releases its reservation for a snapshot as soon as the snapshot is freed. Both queues keep their 128 MiB limits. These changes leave the original game clock alone.
+
+## What the tests showed
+
+The rebuilt candidate matched the original framebuffer, game timing and PCM audio data in muted standard and camera-switch runs of 600 updates each and a 2,400-update driving run. The longer run logged 19 startup fallbacks and none after native rendering began. Desktop observation on a 1920 × 1080 display saw all 2,392 native presentations. Three adjacent pairs had identical pixels at startup. The camera-switch run showed eight additional repeats around four transitions. An earlier display change interrupted capture and coincided with five fallbacks after startup.
+
+The longest observed desktop gap was about 33 ms. Smooth full-scene 60 fps remains unverified. The tests used no audio device. Display recovery, sustained 4K desktop pacing, audio playback and a complete boot-to-race test still need verification.
+
+## Source scope
+
+This update includes PC source changes and road shader sources. The bounded endpoint helper is a separate experiment. The measured queue build does not enable it. The diagnostic builders depend on local compiler receipts, a relocated development tree and pinned compositor sources. For the pinned builder, NFSUG_LEGACY_ROOT identifies the original workspace prefix in those local receipts. A clean checkout alone cannot reproduce that build. The full isolated renderer integration and corresponding-source audit are still open. No experimental executable, ROM, save or captured game content is included.
+
+The [historical research log](STATUS.md) and earlier notes below describe past checkpoints. See the [project plan](../PROJECT-PLAN.md) for the current direction.
+
+---
+
 # Current project status — 2026-10-22
 
 Original GBA gameplay in mGBA is the permanent architecture. A native gameplay rewrite is outside scope. Finish the replacement renderer before texture/music enhancements.
