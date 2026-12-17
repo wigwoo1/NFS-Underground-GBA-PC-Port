@@ -1,6 +1,6 @@
 {
-  "snapshot": "2026-12-16",
-  "update": "Selected PC renderer and road shader sources. Current test notes in docs/CURRENT-STATUS.md. Historical log and preview binaries unchanged. Isolated integration audit pending.",
+  "snapshot": "2026-12-17",
+  "update": "Added two missing experimental Direct3D HUD shader sources. Shader compilation passed. No change to published builds or gameplay qualification.",
   "files": [
     {
       "path": ".gitignore",
@@ -22900,6 +22900,13 @@
       "published_sha256": "a7325a8edb1749d3d00eee60c86fb3fdd5acbe43a6a4c24cb8f94f6cf07f3924"
     },
     {
+      "path": "work/camera/owned_d3d_hud_coverage_candidate.hlsl",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "00cf4dfca6e58baf998c454234a4bea7bdca386fe2661c4510c6222ca799c588",
+      "published_sha256": "00cf4dfca6e58baf998c454234a4bea7bdca386fe2661c4510c6222ca799c588"
+    },
+    {
       "path": "work/camera/owned_d3d_hud_cycles_linear_batch_candidate.c",
       "mode": "100644",
       "type": "blob",
@@ -22989,6 +22996,13 @@
       "type": "blob",
       "original_sha256": "ead7e1111e105b018a37be3f8fa29c5c925319a0df4b18ecb003e59469b452ee",
       "published_sha256": "ead7e1111e105b018a37be3f8fa29c5c925319a0df4b18ecb003e59469b452ee"
+    },
+    {
+      "path": "work/camera/owned_d3d_hud_effect_candidate.hlsl",
+      "mode": "100644",
+      "type": "blob",
+      "original_sha256": "683eadaf195e1407a2312835067b75b6f815c55c04583a9ccebee1962f2ab040",
+      "published_sha256": "683eadaf195e1407a2312835067b75b6f815c55c04583a9ccebee1962f2ab040"
     },
     {
       "path": "work/camera/owned_d3d_hud_phase_candidate.c",
